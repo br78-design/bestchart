@@ -1,0 +1,17 @@
+{
+  "name": "bestchart-backend",
+  "version": "1.0.0",
+  "description": "سرویس ساده Node برای فیلتر و ارائه سهام بازار سرمایه ایران",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "stocks",
+    "tehran-exchange",
+    "filter"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module"
+}
