@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bestchart — فیلتر سهام بازار ایران</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">نسخه آزمایشی</p>
+          <h1>Bestchart</h1>
+          <p class="lead">
+            فیلتر سهام بورس و فرابورس با طراحی سریع و مدرن. از فیلترهای ساده شروع کنید و
+            بعداً استراتژی‌های پیچیده‌تر را اضافه کنید.
+          </p>
+          <div class="hero-actions">
+            <button id="primary-filter" class="button primary">اجرای فیلتر</button>
+            <button id="reset-filters" class="button ghost">پاک کردن فیلترها</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="badge">به‌روزرسانی زنده</div>
+          <p class="hero-title">فیلترهای چندمعیاره</p>
+          <p class="hero-subtitle">بر اساس P/E، بازده نقدی، ارزش بازار، حجم، و تغییر قیمت.</p>
+          <div class="sparkline" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <p class="label">نمادهای برتر</p>
+              <p class="value" id="hero-top-count">0</p>
+            </div>
+            <div>
+              <p class="label">میانگین P/E</p>
+              <p class="value" id="hero-pe">-</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="card filters" aria-label="فیلترها">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">فیلتر سریع</p>
+              <h2>معیارهای اصلی</h2>
+            </div>
+            <div class="hint">هر فیلتر را تغییر دهید و نتیجه را بلافاصله ببینید.</div>
+          </div>
+          <form id="filter-form">
+            <div class="grid">
+              <label class="field">
+                <span>جستجو بر اساس نماد یا نام</span>
+                <input type="text" name="search" placeholder="مثل: فولاد، شپنا" />
+              </label>
+              <label class="field">
+                <span>بازار</span>
+                <select name="market" id="market-select"></select>
+              </label>
+              <label class="field">
+                <span>صنعت</span>
+                <select name="sector" id="sector-select"></select>
+              </label>
+              <label class="field">
+                <span>کمینه P/E</span>
+                <input type="number" step="0.1" name="peMin" min="0" />
+              </label>
+              <label class="field">
+                <span>بیشینه P/E</span>
+                <input type="number" step="0.1" name="peMax" min="0" />
+              </label>
+              <label class="field">
+                <span>کمینه بازده نقدی (%)</span>
+                <input type="number" step="0.1" name="yieldMin" min="0" />
+              </label>
+              <label class="field">
+                <span>حداقل ارزش بازار (میلیارد)</span>
+                <input type="number" step="1" name="capMin" min="0" />
+              </label>
+              <label class="field">
+                <span>حداقل حجم معامله</span>
+                <input type="number" step="1000" name="volumeMin" min="0" />
+              </label>
+              <label class="field">
+                <span>حداقل تغییر روزانه (%)</span>
+                <input type="number" step="0.1" name="changeMin" />
+              </label>
+            </div>
+            <div class="actions">
+              <button type="submit" class="button primary">اعمال فیلتر</button>
+              <button type="button" id="clear-button" class="button ghost">پاک کردن</button>
+            </div>
+          </form>
+          <div id="active-filters" class="chips" aria-live="polite"></div>
+        </section>
+
+        <section class="card metrics" aria-label="وضعیت پرتفوی">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">خلاصه</p>
+              <h2>تصویر کلی بازار</h2>
+            </div>
+            <div class="hint">اعداد بر اساس خروجی فیلتر فعلی محاسبه می‌شوند.</div>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric">
+              <p class="label">تعداد نماد</p>
+              <p class="value" id="metric-count">0</p>
+              <p class="note">کل نمادهای منطبق با فیلتر</p>
+            </div>
+            <div class="metric">
+              <p class="label">میانگین P/E</p>
+              <p class="value" id="metric-pe">-</p>
+              <p class="note">برآورد تقریبی ارزندگی</p>
+            </div>
+            <div class="metric">
+              <p class="label">میانگین بازده نقدی</p>
+              <p class="value" id="metric-yield">-</p>
+              <p class="note">درصد DPS به قیمت</p>
+            </div>
+            <div class="metric">
+              <p class="label">ارزش بازار (میلیارد)</p>
+              <p class="value" id="metric-cap">-</p>
+              <p class="note">جمع ارزش بازار نمادهای فیلترشده</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card highlights" aria-label="برجسته‌ها">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">یافته‌های سریع</p>
+              <h2>پیشنهادهای فوری</h2>
+            </div>
+            <div class="hint">نمادهای جذاب برای شروع بررسی دستی.</div>
+          </div>
+          <div class="highlight-grid">
+            <div class="highlight" id="highlight-dividend">
+              <p class="label">بازده نقدی بالا</p>
+              <ul></ul>
+            </div>
+            <div class="highlight" id="highlight-undervalued">
+              <p class="label">P/E پایین</p>
+              <ul></ul>
+            </div>
+            <div class="highlight" id="highlight-momentum">
+              <p class="label">مومنتوم مثبت</p>
+              <ul></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="نتیجه جستجو">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">لیست نمادها</p>
+              <h2>خروجی فیلتر</h2>
+            </div>
+            <div class="hint" id="result-hint">در انتظار فیلتر...</div>
+          </div>
+          <div id="stocks" class="stock-grid" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="stock-card-template">
+      <article class="stock-card">
+        <header>
+          <div>
+            <p class="symbol"></p>
+            <p class="name"></p>
+          </div>
+          <span class="chip"></span>
+        </header>
+        <div class="tags"></div>
+        <dl class="details">
+          <div>
+            <dt>قیمت</dt>
+            <dd class="price"></dd>
+          </div>
+          <div>
+            <dt>P/E</dt>
+            <dd class="pe"></dd>
+          </div>
+          <div>
+            <dt>بازده نقدی</dt>
+            <dd class="yield"></dd>
+          </div>
+          <div>
+            <dt>ارزش بازار</dt>
+            <dd class="cap"></dd>
+          </div>
+          <div>
+            <dt>حجم</dt>
+            <dd class="volume"></dd>
+          </div>
+          <div>
+            <dt>تغییر روز</dt>
+            <dd class="change"></dd>
+          </div>
+        </dl>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
